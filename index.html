@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SP × CHAGEE Campus Order</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5eee5;color:#3b1719}
+.app{max-width:430px;margin:auto;min-height:100vh;background:#fffaf4;position:relative;padding-bottom:105px}
+.header{background:#7b1721;color:white;padding:24px 20px 22px}
+.collab{font-size:12px;letter-spacing:1.7px;opacity:.88;margin-bottom:7px}
+.header h1{font-family:Georgia,serif;font-size:27px;margin:0 0 7px}
+.header p{margin:0;font-size:13px;opacity:.88}
+.notice{background:#f4e4d4;color:#774c45;padding:9px 18px;font-size:11px;text-align:center}
+.hero{margin:18px;border-radius:20px;background:linear-gradient(135deg,#f1dbc6,#fff5e9);padding:18px;display:flex;align-items:center;justify-content:space-between}
+.hero h2{font-family:Georgia,serif;margin:0 0 6px;font-size:21px}.hero p{font-size:12px;line-height:1.5;margin:0;color:#765652}.lion{font-size:65px}
+.tabs{display:flex;gap:8px;padding:2px 18px 12px;overflow:auto}.tab{white-space:nowrap;border:1px solid #dac7ba;background:white;border-radius:20px;padding:9px 14px;color:#6e3538;font-weight:bold;font-size:12px}.tab.active{background:#7b1721;color:white;border-color:#7b1721}
+.section-title{padding:3px 18px 9px;font-size:18px;font-family:Georgia,serif}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 18px}
+.card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 3px 13px #51151b12;border:1px solid #eee2d9}
+.pic{height:120px;background:linear-gradient(145deg,#f5e3d5,#ead2c1);display:flex;align-items:center;justify-content:center;font-size:52px;position:relative}
+.badge{position:absolute;top:9px;left:8px;background:#7b1721;color:#fff;border-radius:7px;padding:4px 7px;font-size:9px}
+.info{padding:11px}.info h3{font-size:13px;margin:0 0 6px;line-height:1.3}.info p{font-size:10px;color:#876b65;margin:0 0 9px}.bottom{display:flex;align-items:center;justify-content:space-between}.price{font-weight:bold;font-size:14px}.add{width:28px;height:28px;border:0;border-radius:50%;background:#7b1721;color:white;font-size:19px;cursor:pointer}
+.cartbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);padding:12px 18px 17px;background:#fffaf4;border-top:1px solid #eadfd6}.cartbtn{width:100%;border:0;background:#7b1721;color:#fff;padding:15px;border-radius:14px;font-weight:bold;font-size:14px;display:flex;justify-content:space-between;cursor:pointer}
+.modal{display:none;position:fixed;z-index:5;inset:0;background:#3f101486;align-items:flex-end;justify-content:center}.sheet{width:min(430px,100%);max-height:88vh;overflow:auto;background:#fffaf4;border-radius:25px 25px 0 0;padding:22px}
+.close{float:right;border:0;background:#eee0d6;border-radius:50%;width:32px;height:32px;font-size:18px}
+.sheet h2{font-family:Georgia,serif;margin-top:4px}.label{font-size:12px;font-weight:bold;margin:19px 0 9px}.choices{display:flex;gap:8px;flex-wrap:wrap}.choice{border:1px solid #d7c2b5;background:white;color:#5e3737;padding:9px 12px;border-radius:10px;font-size:12px;cursor:pointer}.choice.sel{background:#7b1721;color:white;border-color:#7b1721}.primary{width:100%;border:0;border-radius:13px;padding:15px;background:#7b1721;color:white;font-size:14px;font-weight:bold;margin-top:22px}.cartitem{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #eadfd6}.muted{font-size:11px;color:#92746e;margin-top:4px}.checkout{display:none;padding:25px 18px}.checkout h1,.success h1{font-family:Georgia,serif}.pay{border:1px solid #e2d4ca;background:white;padding:15px;border-radius:13px;margin:10px 0;font-size:13px}.pay.selected{border:2px solid #7b1721}.summary{background:#f4e7db;padding:15px;border-radius:13px;margin-top:20px}.row{display:flex;justify-content:space-between;margin:8px 0}.success{display:none;text-align:center;padding:55px 25px}.tick{margin:auto;background:#7b1721;color:white;width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:37px}.orderbox{background:#f4e7db;padding:20px;border-radius:18px;margin:25px 0}.orderNo{font-size:31px;font-family:Georgia,serif;font-weight:bold}.time{font-size:20px;color:#7b1721;font-weight:bold}.track{height:6px;background:#e4d5ca;border-radius:8px;margin:25px 0}.track div{width:35%;height:100%;background:#7b1721;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="app" id="menu">
+  <header class="header">
+    <div class="collab">SINGAPORE POLYTECHNIC × CHAGEE</div>
+    <h1>Campus Order</h1>
+    <p>Order ahead. Skip the queue. Collect when ready.</p>
+  </header>
+  <div class="notice">Student concept prototype • Not an official CHAGEE ordering service</div>
+
+  <div class="hero">
+    <div><h2>Made for campus life.</h2><p>Order your favourite tea before your next class.</p></div>
+    <div class="lion">🦁</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active">Popular</button><button class="tab">Milk Tea</button><button class="tab">Fresh Tea</button><button class="tab">Fruit Tea</button>
+  </div>
+
+  <h2 class="section-title">Popular picks</h2>
+  <div class="products">
+    <div class="card"><div class="pic"><span class="badge">BESTSELLER</span>🧋</div><div class="info"><h3>BO·YA Jasmine Green Milk Tea</h3><p>Floral jasmine aroma with creamy milk tea.</p><div class="bottom"><span class="price">$5.90</span><button class="add" onclick="customise('BO·YA Jasmine Green Milk Tea',5.90)">+</button></div></div></div>
+    <div class="card"><div class="pic">🍵</div><div class="info"><h3>Da Hong Pao Milk Tea</h3><p>Roasted tea fragrance with a smooth finish.</p><div class="bottom"><span class="price">$6.50</span><button class="add" onclick="customise('Da Hong Pao Milk Tea',6.50)">+</button></div></div></div>
+    <div class="card"><div class="pic">🥤</div><div class="info"><h3>Peach Oolong Tea</h3><p>Light oolong tea with a refreshing peach note.</p><div class="bottom"><span class="price">$5.50</span><button class="add" onclick="customise('Peach Oolong Tea',5.50)">+</button></div></div></div>
+    <div class="card"><div class="pic">🌿</div><div class="info"><h3>Jasmine Green Tea</h3><p>Fragrant and refreshing brewed green tea.</p><div class="bottom"><span class="price">$4.90</span><button class="add" onclick="customise('Jasmine Green Tea',4.90)">+</button></div></div></div>
+  </div>
+
+  <div class="cartbar"><button class="cartbtn" onclick="showCart()"><span>🛍 View Order (<span id="qty">0</span>)</span><span id="cartTotal">$0.00</span></button></div>
+</div>
+
+<div class="modal" id="customModal"><div class="sheet">
+<button class="close" onclick="closeModal()">×</button>
+<h2 id="drinkName"></h2><div id="drinkPrice"></div>
+<div class="label">Size</div><div class="choices group"><button class="choice sel">Regular</button><button class="choice">Large +$1.00</button></div>
+<div class="label">Sugar Level</div><div class="choices group"><button class="choice">0%</button><button class="choice sel">30%</button><button class="choice">50%</button><button class="choice">70%</button><button class="choice">100%</button></div>
+<div class="label">Ice Level</div><div class="choices group"><button class="choice">No Ice</button><button class="choice sel">Less Ice</button><button class="choice">Regular Ice</button></div>
+<button class="primary" onclick="addToCart()">Add to Order</button>
+</div></div>
+
+<div class="modal" id="cartModal"><div class="sheet">
+<button class="close" onclick="document.getElementById('cartModal').style.display='none'">×</button>
+<h2>Your Order</h2><div id="cartList"></div>
+<div class="row" style="font-weight:bold;margin-top:18px"><span>Total</span><span id="modalTotal">$0.00</span></div>
+<button class="primary" onclick="goCheckout()">Proceed to Checkout</button>
+</div></div>
+
+<div class="app checkout" id="checkout">
+<div class="collab" style="color:#7b1721">SP × CHAGEE CAMPUS ORDER</div>
+<h1>Checkout</h1>
+<p style="font-size:13px;color:#765652">Collection • Singapore Polytechnic Campus</p>
+<div class="label">Payment Method</div>
+<div class="pay selected">✓ PayNow</div><div class="pay">Credit / Debit Card</div><div class="pay">Apple Pay / Google Pay</div>
+<div class="summary"><strong>Order Summary</strong><div class="row"><span>Items</span><span id="checkoutQty"></span></div><div class="row"><span>Estimated wait</span><span>6–8 min</span></div><div class="row" style="font-weight:bold"><span>Total</span><span id="checkoutTotal"></span></div></div>
+<button class="primary" onclick="placeOrder()">Place Order</button>
+<p style="text-align:center;font-size:10px;color:#957872">Prototype only • No real payment will be processed</p>
+</div>
+
+<div class="app success" id="success">
+<div class="tick">✓</div><h1>Order received!</h1><p>Your drink is being prepared.</p>
+<div class="orderbox"><div class="muted">ORDER NUMBER</div><div class="orderNo">A108</div><hr style="border:0;border-top:1px solid #ddc8ba;margin:17px 0"><div class="muted">ESTIMATED COLLECTION</div><div class="time">6–8 minutes</div></div>
+<div style="text-align:left"><strong>Preparing your order</strong><div class="track"><div></div></div><div class="muted">Order received → Preparing → Ready for collection</div></div>
+<button class="primary" onclick="location.reload()">Start New Order</button>
+</div>
+
+<script>
+let current={},cart=[];
+document.querySelectorAll('.group').forEach(g=>g.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{g.querySelectorAll('.choice').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')}));
+function customise(name,price){current={name,price};document.getElementById('drinkName').textContent=name;document.getElementById('drinkPrice').textContent='$'+price.toFixed(2);document.getElementById('customModal').style.display='flex'}
+function closeModal(){document.getElementById('customModal').style.display='none'}
+function addToCart(){cart.push({...current});closeModal();update()}
+function update(){let total=cart.reduce((a,b)=>a+b.price,0);document.getElementById('qty').textContent=cart.length;document.getElementById('cartTotal').textContent='$'+total.toFixed(2)}
+function showCart(){if(!cart.length){alert('Add a drink to your order first.');return}let total=cart.reduce((a,b)=>a+b.price,0);document.getElementById('cartList').innerHTML=cart.map(x=>'<div class="cartitem"><div><strong>'+x.name+'</strong><div class="muted">Regular • 30% sugar • Less ice</div></div><strong>$'+x.price.toFixed(2)+'</strong></div>').join('');document.getElementById('modalTotal').textContent='$'+total.toFixed(2);document.getElementById('cartModal').style.display='flex'}
+function goCheckout(){let total=cart.reduce((a,b)=>a+b.price,0);document.getElementById('cartModal').style.display='none';document.getElementById('menu').style.display='none';document.getElementById('checkout').style.display='block';document.getElementById('checkoutQty').textContent=cart.length+' drink'+(cart.length>1?'s':'');document.getElementById('checkoutTotal').textContent='$'+total.toFixed(2);window.scrollTo(0,0)}
+function placeOrder(){document.getElementById('checkout').style.display='none';document.getElementById('success').style.display='block';window.scrollTo(0,0)}
+</script>
+</body>
+</html>
